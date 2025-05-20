@@ -1,0 +1,102 @@
+{
+  "cSpell.words": [
+    "Albers",
+    "ATPW",
+    "Bogo",
+    "BYTEA",
+    "Clob",
+    "cmdk",
+    "colorcode",
+    "dateweek",
+    "DAYOFMONTH",
+    "DAYOFWEEK",
+    "DAYOFYEAR",
+    "docusign",
+    "embla",
+    "fillrate",
+    "flubber",
+    "fusioncharts",
+    "geofenced",
+    "hasall",
+    "hasany",
+    "insertable",
+    "istrue",
+    "Millis",
+    "NBOT",
+    "nbotpc",
+    "netsuite",
+    "noneof",
+    "notany",
+    "notempty",
+    "notnull",
+    "noton",
+    "onorafter",
+    "onorbefore",
+    "oracledb",
+    "papaparse",
+    "Reorderable",
+    "sonnar",
+    "sonner",
+    "SSIC",
+    "SYSDATE",
+    "thismonth",
+    "thisquarter",
+    "thisweek",
+    "thisyear",
+    "TIMESTAMPTZ",
+    "topojson",
+    "tracktik",
+    "turbopack",
+    "ulidx",
+    "valtio",
+    "vaul",
+    "wayvo"
+  ],
+  "files.exclude": {
+    ".next": true,
+    "node_modules": true
+  },
+  "tailwindCSS.classAttributes": ["className", ".*Classes", ".*Styles"],
+  "tailwindCSS.experimental.classRegex": [
+    ["cva\\(((?:[^()]|\\([^()]*\\))*)\\)", "[\"'`]([^\"'`]*).*?[\"'`]"],
+    ["cn\\(((?:[^()]|\\([^()]*\\))*)\\)", "(?:'|\"|`)([^']*)(?:'|\"|`)"]
+  ],
+  "files.watcherExclude": {
+    "**/.next/**": true,
+    "**/dist/**": true
+  },
+  "biome.enabled": true,
+  "eslint.enable": false,
+  "sort-imports.on-save": false,
+  "editor.defaultFormatter": "biomejs.biome",
+  "editor.formatOnPaste": false,
+  "editor.formatOnSave": true,
+  "editor.codeActionsOnSave": {
+    "quickfix.biome": "always",
+    "source.organizeImports.biome": "always"
+  },
+  "[typescriptreact]": {
+    "editor.defaultFormatter": "biomejs.biome"
+  },
+  "[typescript]": {
+    "editor.defaultFormatter": "biomejs.biome"
+  },
+  "[javascript]": {
+    "editor.defaultFormatter": "biomejs.biome"
+  },
+  "[json]": {
+    "editor.defaultFormatter": "biomejs.biome"
+  },
+  "[css]": {
+    "editor.defaultFormatter": "biomejs.biome"
+  },
+  "github.copilot.enable": {
+    "*": true,
+    "plaintext": false,
+    "markdown": false,
+    "scminput": false
+  },
+  "[sql]": {
+    "editor.defaultFormatter": "denoland.vscode-deno"
+  }
+}

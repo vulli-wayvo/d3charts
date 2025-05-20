@@ -1,0 +1,94 @@
+page-pattern: Standard pattern for creating new pages with PageShell and PageLayoutTemplate
+
+1. Page File Structure (`page.tsx`):
+```typescript
+'use client';
+
+import { Suspense } from 'react';
+import Suspended from '@/components/core/common/Suspended';
+import dynamic from 'next/dynamic';
+
+const PageContent = dynamic(() => import('./page-content'), {
+  ssr: false,
+});
+
+export default function PageName() {
+  return (
+    <Suspense fallback={<Suspended name="PageName" />}>
+      <PageContent />
+    </Suspense>
+  );
+}
+```
+
+2. Page Content Structure (`page-content.tsx`):
+```typescript
+'use client';
+
+import { Icon } from 'lucide-react';
+import PageShell from '@/components/core/page/page-shell';
+import PageLayoutTemplate from '@/components/core/page/page-layout-template';
+import { useStore } from '@/lib/core/client/store';
+import type { DataType } from './types';
+import useTableColumns from './components/use-table-columns';
+import { smartSearchColumns } from './components/smart-search-columns';
+import EditForm from './components/edit-form';
+
+export default function PageContent() {
+  const store = useStore<DataType>({
+    page: 'page-id',
+    datasourceId: 'DataSourceId',
+    alias: 'StoreAlias',
+    limit: 20,
+    type: 'DataStore',
+    autoQuery: true,
+  });
+
+  const columns = useTableColumns(store);
+
+  return (
+    <PageShell title="Page Title" noPadding>
+      <PageLayoutTemplate
+        store={store}
+        title="Page Title"
+        subTitle="Page description"
+        icon={<Icon className="h-6 w-6" />}
+        smartSearchColumns={smartSearchColumns}
+        tableColumns={columns}
+        pageId="page-id"
+        itemId="item-id"
+        editForm={<EditForm />}
+        getDefaultRow={() => ({
+          // Default values for new items
+        })}
+      />
+    </PageShell>
+  );
+}
+```
+
+3. Component Organization:
+   - Place page-specific components in a `components/` directory
+   - Create separate files for table columns (`use-table-columns.tsx`)
+   - Create separate files for search columns (`smart-search-columns.ts`)
+   - Create separate files for forms (`edit-form.tsx`)
+
+4. Key Features:
+   - Always wrap with PageShell for consistent layout
+   - Use PageLayoutTemplate for data management pages
+   - Implement proper store configuration
+   - Separate smart search columns and table columns
+   - Include edit form when needed
+   - Define clear default values for new items
+
+5. Styling:
+   - Use consistent icon sizes (h-6 w-6 for page icons)
+   - Follow the application's color scheme
+   - Maintain consistent spacing and layout
+
+6. Best Practices:
+   - Use TypeScript for type safety
+   - Implement proper loading states
+   - Follow the established naming conventions
+   - Keep components focused and single-purpose
+   - Maintain consistent file structure 

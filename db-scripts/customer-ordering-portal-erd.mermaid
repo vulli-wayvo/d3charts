@@ -1,0 +1,220 @@
+---
+title: Customer Ordering Portal Entity Relationship Diagram
+---
+
+erDiagram
+    cop_users {
+        integer user_id PK
+        text first_name
+        text last_name
+        text email
+        text password_hash
+        text[] roles
+        text region
+        text account_status
+        integer created_by
+        timestamp creation_date
+        timestamp last_update_date
+        integer last_updated_by
+    }
+
+    cop_clients {
+        text client_id PK
+        text ukg_customer_number
+        text ukg_client_id
+        text ukg_name
+        text tracktik_client_id
+        text docusign_id
+        text netsuite_id
+        text netsuite_project_id
+        text client_name
+        text account_status
+        integer created_by
+        timestamp creation_date
+        timestamp last_update_date
+        integer last_updated_by
+    }
+
+    cop_affiliates {
+        text affiliate_id PK
+        text affiliate_name
+        text account_status
+        text docusign_id
+        integer net_terms
+        integer total_work_requests_bid
+        integer successful_work_requests_bid
+        numeric bid_acceptance_rate
+        integer created_by
+        timestamp creation_date
+        timestamp last_update_date
+        integer last_updated_by
+    }
+
+    cop_contacts {
+        text contact_id PK
+        text reference_id
+        text reference_type
+        text first_name
+        text last_name
+        text email
+        text phone_number
+        text contact_type
+        boolean is_primary_contact
+        text password_hash
+        timestamp last_login_at
+        text account_status
+        integer created_by
+        timestamp creation_date
+        timestamp last_update_date
+        integer last_updated_by
+    }
+
+    cop_locations {
+        text location_id PK
+        text client_id FK
+        text ukg_site_id
+        text tracktik_site_id
+        text store_number
+        text address_line1
+        text address_line2
+        text city
+        text state_province
+        text zip_postal_code
+        text region
+        text alternate_state_code
+        text location_status
+        boolean is_geofenced
+        integer created_by
+        timestamp creation_date
+        timestamp last_update_date
+        integer last_updated_by
+    }
+
+    cop_location_guard_types {
+        text location_guard_type_id PK
+        text location_id FK
+        text guard_type_id FK
+        integer created_by
+        timestamp creation_date
+        timestamp last_update_date
+        integer last_updated_by
+    }
+
+    cop_work_requests {
+        text work_request_id PK
+        text client_id FK
+        text location_id FK
+        text affiliate_id FK
+        text status
+        text work_duration
+        text guard_type_id FK
+        integer total_guards_required
+        date start_date
+        date end_date
+        boolean includes_holiday
+        numeric client_bill_rate
+        numeric affiliate_bill_rate
+        integer created_by
+        timestamp creation_date
+        timestamp last_update_date
+        integer last_updated_by
+    }
+
+    cop_work_request_shifts {
+        text shift_id PK
+        text work_request_id FK
+        date shift_date
+        time start_time
+        time end_time
+        integer guards_required
+        numeric client_bill_rate
+        numeric affiliate_bill_rate
+        boolean is_holiday_shift
+        integer created_by
+        timestamp creation_date
+        timestamp last_update_date
+        integer last_updated_by
+    }
+
+    cop_work_request_bidding {
+        text bidding_id PK
+        text work_request_id FK
+        text affiliate_id FK
+        integer metro_one_coordinator_id FK
+        text bid_status
+        numeric affiliate_bill_rate
+        numeric client_bill_rate
+        timestamp bid_date
+        integer created_by
+        timestamp creation_date
+        timestamp last_update_date
+        integer last_updated_by
+    }
+
+    cop_work_request_documents {
+        text document_id PK
+        text work_request_id FK
+        text document_type
+        text file_path
+        text file_name
+        text file_type
+        integer file_size
+        integer created_by
+        timestamp creation_date
+        timestamp last_update_date
+        integer last_updated_by
+    }
+
+    cop_work_request_invoices {
+        text invoice_id PK
+        text work_request_id FK
+        text invoice_type
+        date invoice_period_start_date
+        date invoice_period_end_date
+        numeric total_hours
+        numeric total_amount
+        text invoice_status
+        text client_id FK
+        text affiliate_id FK
+        text invoice_file_path
+        text invoice_file_name
+        numeric holiday_hours
+        numeric overtime_hours
+        numeric regular_hours
+        integer created_by
+        timestamp creation_date
+        timestamp last_update_date
+        integer last_updated_by
+    }
+
+    cop_user_permissions {
+        text permission_id PK
+        integer user_id FK
+        boolean can_modify_user_accounts
+        boolean can_create_work_requests
+        boolean can_manage_work_requests
+        boolean can_view_all_work_requests
+        boolean can_modify_system_logic
+        integer created_by
+        timestamp creation_date
+        timestamp last_update_date
+        integer last_updated_by
+    }
+
+    cop_clients ||--o{ cop_locations : "has"
+    cop_clients ||--o{ cop_contacts : "has"
+    cop_affiliates ||--o{ cop_contacts : "has"
+    cop_clients ||--o{ cop_work_requests : "creates"
+    cop_affiliates ||--o{ cop_work_requests : "may_fulfill"
+    
+    cop_locations ||--o{ cop_work_requests : "has"
+    
+    cop_work_requests ||--o{ cop_work_request_shifts : "has"
+    cop_work_requests ||--o{ cop_work_request_bidding : "has_bidding"
+    cop_work_requests ||--o{ cop_work_request_documents : "has_documents"
+    cop_work_requests ||--o{ cop_work_request_invoices : "generates"
+
+    cop_users ||--o{ cop_user_permissions : "has"
+    cop_users ||--o{ cop_work_request_bidding : "coordinates"
+
+    cop_location_guard_types ||--o{ cop_work_requests : "defines_guard_type"

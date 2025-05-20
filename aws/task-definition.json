@@ -1,0 +1,21 @@
+{
+  "family": "metro-one-cop-family",
+  "networkMode": "awsvpc",
+  "requiresCompatibilities": ["FARGATE"],
+  "memory": "2 GB",
+  "cpu": "1 vCPU",
+  "executionRoleArn": "arn:aws:iam::659756179085:role/ecsTaskExecutionRole",
+  "containerDefinitions": [
+    {
+      "name": "metro-one-cop",
+      "image": "659756179085.dkr.ecr.us-east-1.amazonaws.com/metro-one-cop-repo:latest",
+      "portMappings": [
+        {
+          "containerPort": 3000,
+          "protocol": "tcp"
+        }
+      ],
+      "essential": true
+    }
+  ]
+}

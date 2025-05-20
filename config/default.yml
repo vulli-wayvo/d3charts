@@ -1,0 +1,16 @@
+# For smtp config, refer SMTPTransport.Options https://nodemailer.com/smtp/
+smtp:
+  from: 'sreeni@wayvo.ai'
+  host: 'smtp.sendgrid.net'
+  port: 587
+  secure: false
+  requireTLS: true
+  auth:
+    user: 'apikey'
+    pass: ''
+init:
+  admin:
+    email: 'sreeni@wayvo.ai'
+    password: 'wayvo123!'
+orgName: 'Wayvo'
+secret: 'h1S1sXZIfLVPw6YWTpDQsDmBF9MruXmoKKI0zN5dkLUrmHogXybQPteXpsTfHJSw'
